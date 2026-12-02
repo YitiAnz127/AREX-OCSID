@@ -16,7 +16,7 @@ source types, assets, and docs carry the `ocsid` names.
 ## Build from this checkout
 
 ```powershell
-npm install
+npm ci --include=dev --ignore-scripts
 npm run typecheck
 npm run test:examples
 npm run build

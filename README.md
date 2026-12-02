@@ -9,6 +9,13 @@ biochemistry, molecular science, pharmaceutical research, and nearby biomedical
 workflows. It also contains the OCSID CLI source: a local rename-fork of the upstream
 AREX-Skill CLI (`@arex-skill/disco`), with local integration changes.
 
+## Find a skill
+
+Open the [repository catalog](docs/repository-catalog.md) to look up a project
+by name. To browse by task, start with the [area index](skills/repositories/repo-skills-router/SKILL.md),
+choose a family, then follow a project link to its root `SKILL.md`. Both
+routes work directly on GitHub.
+
 ## Current scope
 
 The live router indexes under `skills/repositories/` are the source of truth
@@ -98,7 +105,8 @@ python scripts/rebuild_router.py --write-live
 ```
 
 `--output-dir <directory>` generates a router elsewhere without modifying the
-live repository index.
+live repository index. To use earlier index files, pass their existing paths
+with `--source-index` and `--source-assignments`.
 
 ## CLI development
 
@@ -107,12 +115,24 @@ The local package is named `ocsid`, version 0.2.1, and requires Node.js
 
 ```powershell
 cd cli
-npm install
+npm ci --include=dev --ignore-scripts
 npm run typecheck
 npm run test:examples
 npm run build
 node dist/cli.js --version
 ```
+
+From the same `cli/` directory, install the published collection with Git and
+inspect the installed source, commit and skill counts:
+
+```powershell
+node dist/cli.js repo-skills install
+node dist/cli.js repo-skills status
+```
+
+The install command fetches [ocsid-repo-skill](https://github.com/YitiAnz127/ocsid-repo-skill)
+and writes to the OCSID agent directory (default `~/.ocsid/agent`). See the
+[installation guide](docs/installation.md) to use this checkout's collection.
 
 The managed installers under `scripts/install-disco.*` target the published
 upstream `@arex-skill/disco` package; they do not install this local `ocsid`
@@ -121,11 +141,11 @@ build. To link the local build, run `scripts/build-from-source-link.sh`.
 ## Provenance boundaries
 
 The collection combines retained AREX repository skills with 49 roots imported
-from four external source trees. In the current central index, `source_commit`
-is null for all 109 records, and the 49 imported roots use logical repository
-identifiers so that each skill has a unique routing identity. Their
-`repo-provenance.md` files describe the local import origin, but the current
-index is not a commit-pinned reproduction manifest.
+from four external source trees. Of the 109 records in the
+[central index](docs/imported-repo-skills.md), 38 record an upstream commit.
+The remaining 71, including all 49 imported roots, have a null `source_commit`.
+The imported roots use logical repository identifiers, and their
+`repo-provenance.md` files describe the local import origin.
 
 ## Documentation
 

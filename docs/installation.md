@@ -24,7 +24,7 @@ python -m unittest scripts.tests.test_domain_scripts -v
 
 ```powershell
 cd cli
-npm install
+npm ci --include=dev --ignore-scripts
 npm run typecheck
 npm run test:examples
 npm run build
@@ -59,8 +59,10 @@ Because the npm package ships an empty router and `ocsid repo-skills install`
 pulls a remote collection, "the skills are installed" is ambiguous. A complete
 deployment record must state which collection is live and capture its identity:
 
+From the repository root:
+
 ```powershell
-node dist/cli.js repo-skills status          # managed vs local collection identity
+node cli/dist/cli.js repo-skills status      # managed vs local collection identity
 python scripts/rebuild_router.py             # working-tree index consistency
 ```
 

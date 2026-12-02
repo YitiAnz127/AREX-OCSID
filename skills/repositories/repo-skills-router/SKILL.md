@@ -20,8 +20,8 @@ A repository may appear in several families. Choose the smallest set of reposito
 
 ## Area quick map
 
-| Area | Populated families | Repository memberships | Area page |
-| --- | ---: | ---: | --- |
+| Area | Populated families | Repository memberships |
+| --- | ---: | ---: |
 | [Biomedical AI](references/areas/biomedical-ai.md) | 2 | 17 |
 | [Scientific Computing](references/areas/scientific-computing.md) | 8 | 110 |
 

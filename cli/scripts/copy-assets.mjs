@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,11 +31,12 @@ await copyFiles(
   (name) => name.endsWith(".json"),
 );
 
-await copyFiles(
-  join(sourceRoot, "modes", "interactive", "assets"),
-  join(distRoot, "modes", "interactive", "assets"),
-  (name) => name.endsWith(".png"),
-);
+// This fork excludes the upstream announcement image. A clean checkout
+// therefore has no interactive assets directory unless other images are added.
+const interactiveAssets = join(sourceRoot, "modes", "interactive", "assets");
+if (statSync(interactiveAssets, { throwIfNoEntry: false })) {
+  await copyFiles(interactiveAssets, join(distRoot, "modes", "interactive", "assets"), (name) => name.endsWith(".png"));
+}
 
 await copyFiles(
   join(sourceRoot, "core", "export-html"),

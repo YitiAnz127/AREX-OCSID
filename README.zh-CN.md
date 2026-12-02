@@ -8,6 +8,12 @@
 repository skills，同时包含 OCSID CLI 源码（上游 AREX-Skill CLI（`@arex-skill/disco`）
 的改名分支，含本地适配）。
 
+## 查找技能
+
+已知项目名称时，在[仓库目录](docs/repository-catalog.md)中查找项目。按任务浏览时，
+打开[领域索引](skills/repositories/repo-skills-router/SKILL.md)，选择领域和分类，
+再进入项目的根 `SKILL.md` 阅读使用说明。在 GitHub 上即可完成浏览。
+
 ## 当前实际范围
 
 `skills/repositories/` 下的 live router 索引是 repository 根数与归属数的事实源：
@@ -90,7 +96,8 @@ python scripts/rebuild_router.py --write-live
 ```
 
 使用 `--output-dir <目录>` 可把 router 生成到其他位置，不改动 live
-`repository-index.jsonl`。
+`repository-index.jsonl`。需要沿用其他索引时，用 `--source-index` 和
+`--source-assignments` 指定已有文件的路径。
 
 ## CLI 开发
 
@@ -98,12 +105,24 @@ python scripts/rebuild_router.py --write-live
 
 ```powershell
 cd cli
-npm install
+npm ci --include=dev --ignore-scripts
 npm run typecheck
 npm run test:examples
 npm run build
 node dist/cli.js --version
 ```
+
+继续在 `cli/` 目录中执行下列命令，可通过 Git 安装已发布的技能集合，并查看实际
+安装的来源、提交和技能数。
+
+```powershell
+node dist/cli.js repo-skills install
+node dist/cli.js repo-skills status
+```
+
+安装命令从 [ocsid-repo-skill](https://github.com/YitiAnz127/ocsid-repo-skill)
+获取集合，写入 OCSID 的 agent 目录，默认位置为 `~/.ocsid/agent`。
+使用本仓库当前检出的集合可参阅[安装说明](docs/installation.zh.md)。
 
 根目录的 `scripts/install-disco.*` 安装的是上游已发布的 `@arex-skill/disco`，
 不会安装本地 `ocsid` 构建；要链接本地构建，运行 `scripts/build-from-source-link.sh`。
@@ -111,10 +130,9 @@ node dist/cli.js --version
 ## 来源边界
 
 当前集合由保留的 AREX 技能和从 4 个外部源目录导入的 49 个根技能组成。
-中央索引内 109 条记录的 `source_commit` 目前全部为 null；49 个导入技能使用
-逻辑 repository ID，以满足每个路由技能 ID 唯一的约束。各技能的
-`repo-provenance.md` 记录了本地导入来源，但当前索引不是 commit-pinned
-复现清单。
+[中央索引](docs/imported-repo-skills.md)的 109 条记录中，有 38 条记录了上游提交，
+其余 71 条的 `source_commit` 为空，其中包括全部 49 个导入技能。导入技能使用
+逻辑 repository ID，各技能的 `repo-provenance.md` 记录了本地导入来源。
 
 ## 文档入口
 

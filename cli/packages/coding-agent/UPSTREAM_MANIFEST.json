@@ -4300,7 +4300,7 @@
     },
     {
       "localPath": "packages/coding-agent/src/audit/native-session-driver.ts",
-      "localSha256": "6ea2f198f1f21d2d1f9fda718c9b57b557d4645845d6e170cbab1a4e0866bb17",
+      "localSha256": "3071813abb15762056cf675cdce081a1c3a10ed71a5c4959dff9c97a1c2b8ebf",
       "origin": "disco_owned"
     },
     {
@@ -4405,12 +4405,12 @@
     },
     {
       "localPath": "packages/coding-agent/src/cli/repo-skills.test.ts",
-      "localSha256": "c76b02748eee0ca73ff409ec0ec275c0abf35866e6fa4fa97008e5ee191ec056",
+      "localSha256": "54165fcbec73c34ec212cbac6843a9ce0684cd75540c6ec48ee7609168b2f36c",
       "origin": "disco_owned"
     },
     {
       "localPath": "packages/coding-agent/src/cli/repo-skills.ts",
-      "localSha256": "ab67dbb7d005bd0e286d26b31f44c4c918bdd8804a5f680537154237369782e3",
+      "localSha256": "f741670ef5d0f80f67c9d47e12cc961a41e10ce1497d27b280e176f74aa42221",
       "origin": "disco_owned"
     },
     {
@@ -4565,12 +4565,12 @@
     },
     {
       "localPath": "packages/coding-agent/src/evolution/episode-promotion.e2e.test.ts",
-      "localSha256": "f31325c44322770bceda440e02fd9607a06795a4232ecfee13e1619c911463be",
+      "localSha256": "3feb95dbad2d66e78661904e347e7e52efb02e95468833aa194009b9376284f6",
       "origin": "disco_owned"
     },
     {
       "localPath": "packages/coding-agent/src/evolution/episode-run.test.ts",
-      "localSha256": "18312791b39773916920c0236d7d37a3905e855021ac22918c6432005ab6fed5",
+      "localSha256": "1b6add71d3b128e363a92bea07abaff25ce0b9ed2f07a089f89f3119cee23aae",
       "origin": "disco_owned"
     },
     {
@@ -4615,7 +4615,7 @@
     },
     {
       "localPath": "packages/coding-agent/src/evolution/probe.test.ts",
-      "localSha256": "e58aebacbc5bfcd98cd0232edea686293e62706be51f8f19f840de6f1f98c933",
+      "localSha256": "759460d8906bb7e040b528b877198eaf2d68729895338b24c65552cd167364cd",
       "origin": "disco_owned"
     },
     {
@@ -4635,7 +4635,7 @@
     },
     {
       "localPath": "packages/coding-agent/src/evolution/promotion.test.ts",
-      "localSha256": "bcfbc5f8d80618c407d5555a3f3aa78e17309ac648527e83d63a990b5d00ad6d",
+      "localSha256": "3964397ac2ce7de42e2e2cc6e26eacb27585b04238e0b46cadfad0daa1b3e878",
       "origin": "disco_owned"
     },
     {
@@ -5415,7 +5415,7 @@
     },
     {
       "localPath": "packages/coding-agent/src/ocsid/skills/verify-repo-skill/scripts/update_repo_skills_router.mjs",
-      "localSha256": "1a567696b68e75a5a8b0a867f8eb8c7290d036549277ba18cc1639e81e94ddb0",
+      "localSha256": "58317ece7fea73f4d4b4bb0b6436d4611ff2a259c385d16895c60d2a2d3cab47",
       "origin": "disco_owned"
     },
     {
