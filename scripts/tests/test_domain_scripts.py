@@ -232,9 +232,29 @@ class DomainScriptTests(unittest.TestCase):
         self.assertNotEqual(entry_valueless.returncode, 0)
         self.assertIn("--routing-entry requires a value", entry_valueless.stderr)
 
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(REBUILD), "--output-dir", "--write-live"],
+                cwd=directory, capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("--output-dir requires a value", result.stderr)
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
         stray = self.run_rebuild("legacy")
         self.assertNotEqual(stray.returncode, 0)
         self.assertIn("unknown argument: legacy", stray.stderr)
+
+    def test_explicit_index_must_exist_before_any_output_is_written(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "generated"
+            missing = Path(directory) / "missing.jsonl"
+            for option in ("--source-index", "--source-assignments"):
+                with self.subTest(option=option):
+                    result = self.run_rebuild("--output-dir", str(output), option, str(missing))
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(f"{option} requires an existing file", result.stderr)
+                    self.assertFalse(output.exists())
 
     def test_equals_form_confidence_mode_is_honoured(self) -> None:
         """`--confidence-mode=strict` is the form the script's own warning suggests."""

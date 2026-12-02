@@ -23,7 +23,7 @@ python -m unittest scripts.tests.test_domain_scripts -v
 
 ```powershell
 cd cli
-npm install
+npm ci --include=dev --ignore-scripts
 npm run typecheck
 npm run test:examples
 npm run build
@@ -53,8 +53,10 @@ skill root，保持 `repo-skills/` 与 `repo-skills-router/` 为同级目录。�
 由于 npm 包只带空 router，而 `ocsid repo-skills install` 拉取的是远端集合，「技能已安装」
 本身是有歧义的。完整的部署记录必须写明当前生效的是哪个集合，并记录其身份：
 
+在仓库根目录运行以下命令。
+
 ```powershell
-node dist/cli.js repo-skills status          # managed 与 local 集合的身份
+node cli/dist/cli.js repo-skills status      # managed 与 local 集合的身份
 python scripts/rebuild_router.py             # working-tree 索引一致性
 ```
 

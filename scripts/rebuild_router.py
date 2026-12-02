@@ -60,20 +60,20 @@ def parse_args(argv):
     while index < len(argv):
         arg = argv[index]
         name, sep, inline = arg.partition("=")
-        if sep and name in VALUE_OPTIONS:
-            values[name] = inline
-        elif sep and name in REPEATABLE_OPTIONS:
-            repeated.setdefault(name, []).append(inline)
-        elif arg in VALUE_OPTIONS:
-            if index + 1 >= len(argv):
-                raise SystemExit(f"{arg} requires a value\n{USAGE}")
-            values[arg] = argv[index + 1]
-            index += 1
-        elif arg in REPEATABLE_OPTIONS:
-            if index + 1 >= len(argv):
-                raise SystemExit(f"{arg} requires a value\n{USAGE}")
-            repeated.setdefault(arg, []).append(argv[index + 1])
-            index += 1
+        if name in VALUE_OPTIONS + REPEATABLE_OPTIONS:
+            if sep:
+                value = inline
+            else:
+                index += 1
+                if index >= len(argv) or argv[index].startswith("--"):
+                    raise SystemExit(f"{name} requires a value\n{USAGE}")
+                value = argv[index]
+            if not value.strip():
+                raise SystemExit(f"{name} requires a non-empty value\n{USAGE}")
+            if name in REPEATABLE_OPTIONS:
+                repeated.setdefault(name, []).append(value)
+            else:
+                values[name] = value
         elif arg in FLAG_OPTIONS:
             flags.add(arg)
         elif arg.startswith("-"):
@@ -88,12 +88,6 @@ ARG_VALUES, ARG_FLAGS, ARG_REPEATED = parse_args(sys.argv[1:])
 WRITE_LIVE = "--write-live" in ARG_FLAGS
 OUTPUT = ARG_VALUES.get("--output-dir")
 if OUTPUT is not None:
-    # os.path.abspath("") is the current working directory, which is truthy, so an
-    # empty value used to disable the check and write SKILL.md, references/areas/*
-    # and references/index/* straight into the invocation directory — normally the
-    # repository root — instead of an isolated directory.
-    if not OUTPUT.strip():
-        raise SystemExit("--output-dir requires a non-empty directory")
     OUTPUT = os.path.abspath(OUTPUT)
 if WRITE_LIVE and OUTPUT:
     raise SystemExit("use either --write-live or --output-dir, not both")
@@ -102,8 +96,17 @@ CHECK = not WRITE_LIVE and OUTPUT is None
 CONFIDENCE_MODE = ARG_VALUES.get("--confidence-mode", "legacy")
 if CONFIDENCE_MODE not in ("legacy", "strict"):
     raise SystemExit("--confidence-mode must be 'legacy' or 'strict'")
-SOURCE_INDEX_PATH = os.path.abspath(ARG_VALUES["--source-index"]) if "--source-index" in ARG_VALUES else os.path.join(REPO, "repository-index.jsonl")
-SOURCE_ASSIGNMENTS_PATH = os.path.abspath(ARG_VALUES["--source-assignments"]) if "--source-assignments" in ARG_VALUES else os.path.join(IDX, "assignments.jsonl")
+
+def source_path(option, default):
+    if option not in ARG_VALUES:
+        return default
+    path = os.path.abspath(ARG_VALUES[option])
+    if not os.path.isfile(path):
+        raise SystemExit(f"{option} requires an existing file: {path}")
+    return path
+
+SOURCE_INDEX_PATH = source_path("--source-index", os.path.join(REPO, "repository-index.jsonl"))
+SOURCE_ASSIGNMENTS_PATH = source_path("--source-assignments", os.path.join(IDX, "assignments.jsonl"))
 ROUTING_ENTRY_PATHS = [os.path.abspath(path) for path in ARG_REPEATED.get("--routing-entry", [])]
 
 # ---------------------------------------------------------------- utils
@@ -567,7 +570,7 @@ metadata:
         "4. Open the selected repository root at `../repo-skills/<skill-id>/SKILL.md`, then read only its relevant sub-skills, references, and scripts.\n"
         "5. If no exact family fits, do not force a repository match; continue with the general task context or report that the managed collection has no exact route.\n\n"
         "A repository may appear in several families. Choose the smallest set of repository roots that directly covers the request, and do not load every candidate listed on a family page.\n\n"
-        "## Area quick map\n\n| Area | Populated families | Repository memberships | Area page |\n| --- | ---: | ---: | --- |\n" + "\n".join(rows) + "\n\n"
+        "## Area quick map\n\n| Area | Populated families | Repository memberships |\n| --- | ---: | ---: |\n" + "\n".join(rows) + "\n\n"
         "## Maintenance\n\nThe machine-readable files under `references/index/` are the generated routing source of truth. Do not hand-edit area or family pages. For import, refresh, extension, or taxonomy changes, read [references/maintenance.md](references/maintenance.md) and use the verified importer/updater transaction.\n")
 
 def render_area(a):
